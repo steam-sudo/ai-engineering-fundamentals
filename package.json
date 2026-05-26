@@ -8,9 +8,12 @@
     "build": "vite build",
     "preview": "vite preview",
     "docs": "vitepress dev lessons --port=5170",
-    "docs:build": "vitepress build lessons"
+    "docs:build": "vitepress build lessons",
+    "agent": "node scripts/test-agent.mjs"
   },
   "dependencies": {
+    "@ai-sdk/deepseek": "^2.0.35",
+    "@cloudflare/ai-chat": "^0.7.1",
     "@excalidraw/excalidraw": "^0.18.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
