@@ -7,5 +7,5 @@ openspec
 .claude
 notes
 lessons/.vitepress/cache
-
+.env
 CLAUDE.md
