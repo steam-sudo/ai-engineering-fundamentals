@@ -1,6 +1,7 @@
 import { AIChatAgent } from "@cloudflare/ai-chat";
 import { convertToModelMessages, type UIMessage } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
+import { customModel } from "../provider";
 import { streamAgent } from "./agent-core";
 import type { ExcalidrawElement } from "./schemas";
 
@@ -29,16 +30,17 @@ function extractCanvasState(messages: UIMessage[]): ExcalidrawElement[] {
 
 export class DesignAgent extends AIChatAgent<Env> {
   async onChatMessage() {
-    const openai = createOpenAI({ apiKey: this.env.OPENAI_API_KEY });
-    const model = openai("gpt-5.4-mini");
+    // const openai = createOpenAI({ apiKey: this.env.OPENAI_API_KEY });
+    // const model = openai("gpt-5.4-mini");
 
+    const model = customModel
     const canvasState = extractCanvasState(this.messages);
     const messages = await convertToModelMessages(this.messages);
 
     const result = streamAgent({
       model,
       messages,
-      canvasState,
+      // canvasState,
     });
 
     return result.toUIMessageStreamResponse();
